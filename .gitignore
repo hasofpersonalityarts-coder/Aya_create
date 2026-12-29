@@ -1,0 +1,13 @@
+.env
+node_modules/
+.netlify/
+
+# Dessins de référence : à garder privés, le dépôt est public
+references/
+
+# Captures vidéo personnelles
+supabase/video/
+
+# Musique et vidéos : droits à vérifier avant de les publier
+*.mp3
+*.mp4

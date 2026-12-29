@@ -1,0 +1,302 @@
+﻿[hidden] {
+    display: none !important;
+}
+
+/* --- Reset lÃ©ger --- */
+*, *::before, *::after { box-sizing: border-box; }
+html, body { margin: 0; min-height: 100%; height: 100%; }
+
+.visually-hidden {
+    position: absolute; width: 1px; height: 1px; padding: 0;
+    margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
+}
+.hidden { display: none !important; }
+
+/* --- Fond type dessin + grille pixel (cyan) --- */
+/* Bouton Mute */
+.mute-btn {
+    position: fixed; z-index: 160; top: calc(12px + env(safe-area-inset-top, 0px));
+    right: calc(12px + env(safe-area-inset-right, 0px));
+    font-family: "Press Start 2P"; font-size: 10px; padding: 10px;
+    border: 3px solid #0a0a12; border-radius: 50%; background: #fff; cursor: pointer;
+}
+
+/* Fixer le header d'Aya en haut */
+body.app--chat #chat-header {
+    position: fixed;
+    top: 55px; /* Juste en dessous de tes puces CHATS */
+    left: 50%;
+    transform: translateX(-50%);
+    width: min(560px, 95%);
+    border-bottom: 3px solid #0a0a12;
+    z-index: 45;
+}
+
+/* Descendre un peu le thread pour ne pas qu'il soit caché par le header */
+body.app--chat .thread {
+    padding-top: 80px; 
+}
+body {
+    font-family: "Press Start 2P", system-ui, sans-serif;
+    image-rendering: pixelated;
+    image-rendering: crisp-edges;
+    background-color: #e8d4f0;
+    background-image:
+        repeating-linear-gradient(0deg, transparent, transparent 7px, rgba(0, 246, 255, 0.12) 8px),
+        repeating-linear-gradient(90deg, transparent, transparent 7px, rgba(0, 246, 255, 0.12) 8px),
+        linear-gradient(180deg, #e5c4f0 0%, #c9f0ff 45%, #7ee8ff 70%, #f5f8ff 100%);
+    background-size: 8px 8px, 8px 8px, 100% 100%;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+/* --- Layout --- */
+.stage { flex: 1; display: flex; align-items: center; justify-content: center; padding: 1rem; }
+.hero { --title-tuck: -6px; --mascot-max-h: min(42vh, 280px); display: flex; flex-direction: column; align-items: center; gap: 0; width: 100%; max-width: 560px; justify-content: center;position: relative; /* Ajoute ceci */
+    padding-top: 100px; }
+
+/* --- Chat Dock (ModifiÃ© pour que l'avatar monte automatiquement) --- */
+.chat-dock {
+    position: relative;
+    width: 100%;
+    margin-top: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+/* Le mask de fondu derriÃ¨re la barre */
+.chat-dock::before {
+    content: '';
+    position: absolute;
+    bottom: 0; left: -10px; right: -10px; height: 150px; width: 555px; 
+    background: linear-gradient(to top, #c9f0ff 40%, #7ee8ff 70%, transparent);
+    z-index: -1;
+    pointer-events: none;
+    border-radius: 20px;
+}
+
+
+.aya {
+    margin: 0; padding: 0; text-align: center;
+    font-family: "Press Start 2P", system-ui, sans-serif;
+    font-size: clamp(58px, 15vw, 190px); 
+    font-weight: normal; 
+    line-height: 0.92; 
+    letter-spacing: 0.08em;
+    -webkit-text-stroke: 4px #fff; 
+    paint-order: stroke fill;
+    background: linear-gradient(180deg, #ff5ec4 0%, #c94dff 35%, #00e8ff 70%, #7cf0ff 100%);
+    -webkit-background-clip: text; 
+    background-clip: text; 
+    color: transparent;
+    text-shadow: 4px 0 0 #fff, -4px 0 0 #fff, 0 4px 0 #fff, 0 -4px 0 #fff, 3px 3px 0 #0a0a12;
+    filter: drop-shadow(0 4px 0 rgba(0, 0, 0, 0.12));
+    margin: 0;
+    width: 100%;
+    margin-top: -100px
+}
+
+.aya-image {
+    position: relative;
+    z-index: 2;
+    width: clamp(140px, 38vw, 240px);
+    height: auto;
+    max-height: var(--mascot-max-h);
+    object-fit: contain;
+    margin-bottom: -93px;
+    margin-top: -190px;
+    pointer-events: none;
+    image-rendering: pixelated;
+    image-rendering: crisp-edges;
+    filter: drop-shadow(0 6px 0 rgba(10, 10, 18, 0.08));
+}
+
+.chat-card {
+    position: relative; z-index: 1; width: 100%; margin-top: 7px;
+    background: #fff; border: 2px solid #5f4c8a; border-radius: 20px;
+    box-shadow: 6px 6px 0 rgba(10, 10, 18, 0.12), 0 0 0 2px rgba(0, 232, 255, 0.35);
+    overflow: hidden;
+}
+.chat-card__label { display: block; padding: 14px 16px 0; }
+.chat-card__textarea { display: block; width: 100%; min-height: 40px; max-height: 120px; resize: vertical; border: none; background: transparent; font-family: "Press Start 2P", system-ui, sans-serif; font-size: 10px; line-height: 1.55; color: #0a0a12; outline: none; padding: 4px 2px 2px; }
+.chat-card__textarea::placeholder { color: rgba(0, 0, 0, 0.42); }
+.chat-card__toolbar { display: flex; align-items: center; gap: 10px; padding: 8px 12px 10px; background: #fff; }
+
+/* --- Boutons icÃ´nes --- */
+.icon-btn { position: relative; display: inline-flex; align-items: center; justify-content: center; padding: 0; cursor: pointer; border: none; background: none; image-rendering: pixelated; }
+.icon-btn:focus-visible { outline: 3px solid #00c8ff; outline-offset: 3px; }
+.icon-btn--plus { width: 40px; height: 40px; }
+.icon-btn--plus .icon-btn__ring { position: absolute; inset: 0; border-radius: 50%; border: 3px solid #0a0a12; background: #fff; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.9); }
+.icon-btn--plus .icon-btn__glyph { position: relative; z-index: 1; font-family: "Press Start 2P", system-ui, sans-serif; font-size: 16px; line-height: 1; color: #0a0a12; transform: translateY(-1px); }
+.icon-btn--plus:active { transform: scale(0.96); }
+.icon-btn--send { width: 42px; height: 42px; border-radius: 50%; border: 3px solid #0a0a12; background: linear-gradient(180deg, #0a0a12, #252538); color: #fff; margin-left: auto; box-shadow: 3px 3px 0 rgba(0, 200, 255, 0.45); }
+.icon-btn--send .icon-btn__svg { margin-bottom: 2px; display: block; flex-shrink: 0; }
+.icon-btn--send:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0 rgba(0, 200, 255, 0.45); }
+
+/* --- Puces AYA et CHATS --- */
+.aya-home-chip, .chats-chip {
+    position: fixed; z-index: 60; font-family: "Press Start 2P", system-ui, sans-serif; font-size: 9px; letter-spacing: 0.08em; padding: 10px 14px; border: 3px solid #0a0a12; border-radius: 999px;
+    background: linear-gradient(180deg, #ff5ec4, #c94dff 55%, #00d4ff); color: #fff; text-shadow: 1px 1px 0 #0a0a12; cursor: pointer; box-shadow: 3px 3px 0 rgba(0, 200, 255, 0.45);
+}
+.aya-home-chip { top: calc(12px + env(safe-area-inset-top, 0px)); left: calc(12px + env(safe-area-inset-left, 0px)); }
+.chats-chip { top: calc(12px + env(safe-area-inset-top, 0px)); left: calc(80px + env(safe-area-inset-left, 0px)); }
+.aya-home-chip:hover, .chats-chip:hover { filter: brightness(1.05); }
+.aya-home-chip:active, .chats-chip:active { transform: translate(1px, 1px); box-shadow: 2px 2px 0 rgba(0, 200, 255, 0.45); }
+
+/* --- Messages du Chat --- */
+.thread { display: flex; flex-direction: column; gap: 12px; }
+
+.msg {
+    display: flex;
+    flex-direction: column;
+    max-width: 85%;
+}
+
+.msg--user {
+    align-self: flex-end;
+    align-items: flex-end;
+}
+.msg--user .msg__bubble {
+    background: #5a7fd0;
+    color: #000000;
+    border: 3px solid #0a0a12;
+    border-radius: 15px 15px 0 15px;
+    padding: 10px 12px;
+    box-shadow: 3px 3px 0 rgba(10, 10, 18, 0.2);
+}
+
+.msg--aya {
+    align-self: flex-start;
+    align-items: flex-start;
+}
+.msg--aya .msg__bubble {
+    background: #fff;
+    color: #000000;
+    border: 3px solid #5f4c8a;
+    border-radius: 15px 15px 15px 0;
+    padding: 10px 12px;
+    box-shadow: 3px 3px 0 rgba(10, 10, 18, 0.12);
+}
+
+.msg__text { margin: 0; font-size: 9px; line-height: 1.65; word-break: break-word; }
+.sender-name { font-size: 7px; color: #5f4c8a; margin-top: 5px; margin-left: 5px; font-family: "Press Start 2P", system-ui, sans-serif; }
+
+/* RÃ©duction taille image dans le chat */
+.msg img { max-width: 200px; max-height: 200px; object-fit: cover; border-radius: 8px; margin-top: 8px; border: 2px solid #0a0a12; }
+.msg .pdf-attachment { background: #f5f8ff; border: 2px solid #5f4c8a; padding: 8px; border-radius: 8px; margin-top: 8px; font-size: 8px; color: #0a0a12; }
+
+/* Animation Typing */
+.typing-indicator { font-size: 10px; padding: 4px; display: flex; gap: 2px; }
+.dot { animation: blink 1.4s infinite both; }
+.dot:nth-child(1) { animation-delay: 0s; }
+.dot:nth-child(2) { animation-delay: 0.2s; }
+.dot:nth-child(3) { animation-delay: 0.4s; }
+@keyframes blink { 0% { opacity: 0.2; } 50% { opacity: 1; } 100% { opacity: 0.2; } }
+
+/* --- Mode Chat Actif --- */
+body.app--chat { height: 100vh; overflow: hidden; }
+body.app--chat .stage { height: 100vh; padding: calc(52px + env(safe-area-inset-top, 0px)) 30;  }
+body.app--chat .hero { height: 100%; overflow: hidden; }
+body.app--chat #hero-title, body.app--chat .chat-dock > .aya-image { display: none; }
+body.app--chat .thread { flex: 1; min-height: 0; overflow-y: auto; width: 100%; max-width: 560px; margin: 0 auto; padding: 4px 4px 140px; }
+body.app--chat .chat-dock { position: fixed; left: 0; right: 0; bottom: 0; width: min(560px, 100%); max-width: 560px; margin: 0 auto; padding: 12px 14px calc(12px + env(safe-area-inset-bottom, 0px)); z-index: 40; animation: dockSlideUp 0.42s ease-out; }
+@keyframes dockSlideUp { from { transform: translateY(32px); opacity: 0.55; } to { transform: translateY(0); opacity: 1; } }
+.dockSlideUp { animation: dockSlideUp 0.42s ease-out;z-index: 40; cursor: pointer; }
+
+/* --- Sidebar --- */
+.chats-sidebar { position: fixed; left: 0; top: 0; width: 300px; height: 100vh; background: #fff; border-right: 3px solid #0a0a12; border-radius: 0 20px 20px 0; box-shadow: 6px 6px 0 rgba(10, 10, 18, 0.12); padding: 20px; transform: translateX(-100%); transition: transform 0.3s ease; z-index: 70; }
+.chats-sidebar:not(.hidden) { transform: translateX(0); }
+.chats-sidebar h2 { font-size: 12px; margin: 0 0 10px; color: #0a0a12; }
+.chats-list { list-style: none; padding: 0; margin: 0 0 20px; }
+.chats-list li { padding: 10px; border: 2px solid #5f4c8a; border-radius: 12px; background: #f5f8ff; box-shadow: 3px 3px 0 rgba(10, 10, 18, 0.12); margin-bottom: 10px; cursor: pointer; font-size: 8px; color: #0a0a12; display: flex; justify-content: space-between; align-items: center; }
+.chats-list li.active { background: #c9f0ff; border-color: #00e8ff; }
+.chats-list li button { border: none; background: #ff5ec4; color: #fff; font-size: 10px; cursor: pointer; border-radius: 50%; width: 20px; height: 20px; }
+.new-chat-btn { width: 100%; padding: 10px; border: 3px solid #0a0a12; border-radius: 12px; background: linear-gradient(180deg, #0a0a12, #252538); color: #fff; font-family: "Press Start 2P", system-ui, sans-serif; font-size: 8px; cursor: pointer; box-shadow: 3px 3px 0 rgba(0, 200, 255, 0.45); }
+.close-sidebar-btn { position: absolute; top: 10px; right: 10px; background: #ff5ec4; border: 2px solid #0a0a12; color: #fff; border-radius: 50%; width: 24px; height: 24px; cursor: pointer; font-family: "Press Start 2P", system-ui; }
+
+/* --- Preview (Images + PDF) --- */
+.image-preview { position: relative; padding: 12px 16px 0; display: block; text-align: left; }
+.preview-container { display: flex; gap: 8px; flex-wrap: wrap; justify-content: left; }
+.preview-container img { max-height: 60px; border-radius: 8px; border: 2px solid #5f4c8a; }
+.preview-container .pdf-preview { background: #e8d4f0; padding: 8px; border-radius: 8px; border: 2px solid #5f4c8a; font-size: 8px; }
+.btn-remove-image-overlay { position: absolute; top: 0px; left: 50px; background: #ff5ec4; color: #fff; border: 2px solid #0a0a12; border-radius: 50%; width: 20px; height: 20px; font-size: 12px; cursor: pointer; display: flex; align-items: left; justify-content: left; font-family: "Press Start 2P", system-ui; box-shadow: 2px 2px 0 rgba(0,0,0,0.2); }
+
+/* --- En-tête de Chat (Mobile UI) --- */
+.chat-header {
+    width: 100%;
+    max-width: 560px;
+    margin: -30px auto;
+    background: #fff;
+    border: 3px solid #0a0a12;
+    border-bottom: none; /* Fusionne visuellement avec la zone de chat en dessous */
+    border-radius: 20px 20px 0 0;
+    padding: 12px 16px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    z-index: 5;
+}
+
+.chat-header__avatar {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    border: 2px solid #5f4c8a;
+    background: #e8d4f0;
+    object-fit: cover;
+}
+
+.chat-header__info {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    text-align: left;
+}
+
+.chat-header__name {
+    font-family: "Press Start 2P", system-ui, sans-serif;
+    font-size: 10px;
+    color: #0a0a12;
+}
+
+.chat-header__status {
+    font-family: "Press Start 2P", system-ui, sans-serif;
+    font-size: 7px;
+    color: #00c8ff;
+}
+
+/* On écrase légèrement le thread quand il est en mode chat pour lui donner l'effet écran */
+body.app--chat .thread {
+    border-left: 3px solid #0a0a12;
+    border-right: 3px solid #0a0a12;
+    background: rgba(255, 255, 255, 0.45); /* Effet vitre sur ton fond pixel */
+    padding: 15px 15px 140px; /* On ajoute un peu d'espace sur les côtés */
+    margin: -20px auto 0; /*remonte le thread pour qu'il soit aligné avec le header */
+}
+
+/* Aérer les messages pour qu'ils soient moins compacts */
+.msg__bubble {
+    line-height: 1.6; /* Donne plus d'espace entre les lignes */
+}
+
+/* Pour que le gras fonctionne vraiment */
+.msg__bubble strong {
+    font-weight: 800 !important;
+    color: #000000;
+}
+
+/* Rendre les liens visibles et cliquables (façon Dark Premium) */
+.chat-link {
+    color: #00e5ff; /* Un bleu cyan qui ressort bien sur fond sombre */
+    text-decoration: underline;
+    word-break: break-all; /* Empêche les longs liens de déborder de la bulle */
+    font-weight: bold;
+}
+
+/* Rendre les emojis plus grands */
+.big-emoji {
+    font-size: 2em; /* Ajuste ce chiffre selon la taille voulue (ex: 1.5em) */
+    vertical-align: middle;
+}

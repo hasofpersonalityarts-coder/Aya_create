@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aya love talk</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles/css.css">
+    <link rel="stylesheet" href="styles/account.css">
+    <link rel="stylesheet" href="styles/studio.css">
+</head>
+<body>
+
+    <audio id="bg-music" loop>
+        <source src="img/videoplayback (1) - Trim.mp4" type="audio/mpeg">
+    </audio>
+
+    <button type="button" id="aya-home-chip" class="aya-home-chip" hidden aria-label="Retour à l’accueil Aya">AYA</button>
+    <button type="button" id="mute-btn" class="mute-btn" aria-label="Couper la musique">🔊</button>
+    <button type="button" id="account-chip" class="account-chip">LOG IN</button>
+    <button type="button" id="chats-chip" class="chats-chip" aria-label="Afficher les conversations">CHATS</button>
+
+    <aside id="chats-sidebar" class="chats-sidebar hidden">
+        <button type="button" id="close-sidebar-btn" class="close-sidebar-btn" aria-label="Fermer la barre">×</button>
+        <h2>Conversations</h2>
+        <ul id="chats-list" class="chats-list"></ul>
+        <button type="button" id="new-chat-btn" class="new-chat-btn">+ New chat</button>
+        <button type="button" id="import-btn" class="import-btn" hidden></button>
+        <p id="chats-notice" class="chats-notice" role="status" hidden></p>
+    </aside>
+
+    <main class="stage">
+        <div class="hero" id="hero">
+            <h1 class="aya" id="hero-title">AYA</h1>
+
+            <div class="thread" id="thread" aria-live="polite" hidden></div>
+
+            <h1 class="aya" id="hero-title">AYA</h1>
+
+            <div id="chat-header" class="chat-header" hidden>
+                <img src="img/aya-removebg-preview.png" alt="Aya" class="chat-header__avatar">
+                <div class="chat-header__info">
+                    <span class="chat-header__name">Aya</span>
+                    <span class="chat-header__status">● En ligne</span>
+                </div>
+            </div>
+            <div class="thread" id="thread" aria-live="polite" hidden></div>
+
+            <div class="chat-dock" id="chat-dock">
+                <img
+                    src="img/aya-removebg-preview.png"
+                    alt="Aya, mascotte"
+                    class="aya-image"
+                    id="hero-mascot"
+                    width="200"
+                    height="200"
+                >
+                <section class="chat-card" aria-label="Zone de conversation">
+                    <input type="file" id="file-image" class="visually-hidden" accept="image/*, application/pdf" multiple>
+
+                    <div id="image-preview" class="image-preview hidden">
+                        <div id="preview-container" class="preview-container"></div>
+                        <button type="button" id="btn-remove-image" class="btn-remove-image-overlay" aria-label="Retirer l'image">×</button>
+                    </div>
+
+                    <label class="chat-card__label" for="message-input">
+                        <span class="visually-hidden">Message à envoyer</span>
+                        <textarea
+                            id="message-input"
+                            class="chat-card__textarea"
+                            rows="1"
+                            placeholder="Talk with Aya!"
+                            spellcheck="false"
+                        ></textarea>
+                    </label>
+
+                    <div class="chat-card__toolbar">
+                        <button type="button" id="btn-attach" class="icon-btn icon-btn--plus" aria-label="Ajouter une image">
+                            <span class="icon-btn__ring" aria-hidden="true"></span>
+                            <span class="icon-btn__glyph">+</span>
+                        </button>
+                        <button type="button" id="studio-open" class="studio-open">ARTIST MODE</button>
+                        <button type="button" id="btn-send" class="icon-btn icon-btn--send" aria-label="Envoyer">
+                            <svg class="icon-btn__svg" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true">
+                                <path fill="currentColor" d="M12 4l7 8h-4v8h-6v-8H5l7-8z"/>
+                            </svg>
+                        </button>
+                    </div>
+                </section>
+            </div>
+        </div>
+    </main>
+
+    <section id="studio" class="studio" aria-label="Artist mode" hidden>
+        <nav class="studio-nav" aria-label="Studio">
+            <button type="button" id="studio-exit" class="studio-chip">&lt; CHAT</button>
+            <button type="button" id="studio-menu-open" class="studio-chip" aria-expanded="false" aria-controls="studio-menu">MENU</button>
+        </nav>
+
+        <aside id="studio-menu" class="studio-menu" aria-label="Conversations and sketches" hidden>
+            <button type="button" id="studio-menu-close" class="close-sidebar-btn" aria-label="Close the menu">×</button>
+            <button type="button" id="studio-new" class="studio-menu-button">+ New drawing chat</button>
+            <button type="button" id="studio-sketches" class="studio-menu-button studio-menu-button--sketches">Sketches</button>
+            <button type="button" id="studio-library" class="studio-menu-button studio-menu-button--library">My style</button>
+            <input type="file" id="studio-library-file" class="visually-hidden" accept="image/*" multiple tabindex="-1" aria-hidden="true">
+            <h2>Conversations</h2>
+            <ul id="studio-chats" class="studio-chats"></ul>
+            <p id="studio-notice" class="chats-notice" role="status"></p>
+        </aside>
+
+        <div class="studio-work">
+            <div id="studio-canvas" class="studio-canvas"></div>
+            <div id="studio-versions" class="studio-versions" role="group" aria-label="Versions of this sketch" hidden></div>
+            <div class="studio-bar">
+                <p id="studio-caption" class="studio-caption"></p>
+                <div id="studio-actions" class="studio-actions"></div>
+            </div>
+        </div>
+
+        <div class="studio-talk">
+            <div id="studio-feed" class="studio-feed" aria-live="polite"></div>
+            <form id="studio-form" class="studio-form">
+                <img src="img/aya-removebg-preview.png" alt="" class="studio-aya">
+                <div id="studio-attachment" class="studio-attachment" hidden>
+                    <button type="button" id="studio-detach" aria-label="Remove the attached image">×</button>
+                    <div id="studio-follow" class="studio-follow" role="group" aria-label="What to do with this image"></div>
+                </div>
+                <label class="visually-hidden" for="studio-text">Message to Aya</label>
+                <textarea id="studio-text" class="studio-text" rows="2" maxlength="2000" placeholder="Talk with Aya, or ask for a sketch..."></textarea>
+                <div id="studio-guides" class="studio-guides" role="status" hidden></div>
+                <fieldset class="studio-choices">
+                    <legend class="visually-hidden">Sketch style</legend>
+                    <label><input type="radio" name="studio-style" value="mine"><span>My style</span></label>
+                    <label><input type="radio" name="studio-style" value="clean" checked><span>Clean</span></label>
+                    <label><input type="radio" name="studio-style" value="rough"><span>Rough</span></label>
+                    <label><input type="radio" name="studio-style" value="mannequin"><span>Mannequin</span></label>
+                </fieldset>
+                <fieldset class="studio-choices studio-formats">
+                    <legend class="visually-hidden">Sketch format</legend>
+                    <label><input type="radio" name="studio-format" value="auto" checked><span>Auto</span></label>
+                    <label><input type="radio" name="studio-format" value="portrait"><span>Tall</span></label>
+                    <label><input type="radio" name="studio-format" value="square"><span>Square</span></label>
+                    <label><input type="radio" name="studio-format" value="landscape"><span>Wide</span></label>
+                </fieldset>
+                <div class="studio-toolbar">
+                    <input type="file" id="studio-file" class="visually-hidden" accept="image/*" tabindex="-1" aria-hidden="true">
+                    <button type="button" id="studio-attach" class="icon-btn icon-btn--plus" aria-label="Add an image">
+                        <span class="icon-btn__ring" aria-hidden="true"></span>
+                        <span class="icon-btn__glyph">+</span>
+                    </button>
+                    <span id="studio-hint" class="studio-hint"></span>
+                    <button type="submit" id="studio-send" class="icon-btn icon-btn--send" aria-label="Send">
+                        <svg class="icon-btn__svg" viewBox="0 0 24 24" width="14" height="14" aria-hidden="true">
+                            <path fill="currentColor" d="M12 4l7 8h-4v8h-6v-8H5l7-8z"/>
+                        </svg>
+                    </button>
+                </div>
+            </form>
+        </div>
+    </section>
+
+    <dialog id="account-dialog" class="account-dialog" aria-labelledby="account-title">
+        <h2 id="account-title">Log in</h2>
+        <button type="button" id="account-close" class="account-close" aria-label="Close">×</button>
+        <form id="account-form">
+            <p id="account-intro"></p>
+            <label class="account-field" id="account-email-field">Email
+                <input type="email" id="account-email" autocomplete="email" required>
+            </label>
+            <label class="account-field" id="account-password-field">Password
+                <input type="password" id="account-password" required>
+            </label>
+            <p id="account-message" class="account-message" role="status"></p>
+            <button type="submit" id="account-submit" class="account-submit">Log in</button>
+            <div id="account-links" class="account-links"></div>
+        </form>
+    </dialog>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0/dist/umd/supabase.js"
+            integrity="sha384-8iyj9fdzaHyaEbnrpV+/XO7DfQDpyCLUCXjvf8ZUSCdo2V6Tl2aFEkgp+PKsaN+p"
+            crossorigin="anonymous" defer></script>
+    <script src="js/config.js" defer></script>
+    <script src="js/images.js" defer></script>
+    <script src="js/api.js" defer></script>
+    <script src="js/store.js" defer></script>
+    <script src="js/auth.js" defer></script>
+    <script src="js/interactions.js" defer></script>
+    <script src="js/dom.js" defer></script>
+    <script src="js/studio-store.js" defer></script>
+    <script src="js/studio-library.js" defer></script>
+    <script src="js/glitch.js" defer></script>
+    <script src="js/anatomy.js" defer></script>
+    <script src="js/pose.js" defer></script>
+    <script src="js/studio.js" defer></script>
+    <script src="js/drop.js" defer></script>
+</body>
+</html>

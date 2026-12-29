@@ -1,0 +1,7 @@
+[build]
+  publish = "Html code"
+  functions = "netlify/functions"
+
+[dev]
+  framework = "none"
+  command = ""
